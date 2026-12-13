@@ -42,7 +42,7 @@ final class LoginTest extends LockedPagesTestCase
     }
 
     #[Test]
-    public function redirects_a_locked_representation_requested_through_the_accept_header(): void
+    public function redirects_a_locked_representation_requested_through_the_Accept_header(): void
     {
         $response = $this->app([
             'server' => ['HTTP_ACCEPT' => 'application/json'],
