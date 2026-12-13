@@ -217,7 +217,7 @@ final class FilesTest extends LockedPagesTestCase
     }
 
     #[Test]
-    public function redirects_the_clean_url_of_a_locked_file_with_content_file_redirects(): void
+    public function redirects_the_clean_url_of_a_locked_file_with_content_fileRedirects(): void
     {
         $app = $this->app(['options' => ['content' => ['fileRedirects' => true]]]);
 

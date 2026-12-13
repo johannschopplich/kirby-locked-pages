@@ -76,7 +76,7 @@ final class GuardTest extends LockedPagesTestCase
 
     #[Test]
     #[DataProvider('lockStateCases')]
-    public function is_locked_reflects_the_page_lock_state(string $id, bool $expected): void
+    public function isLocked_reflects_the_page_lock_state(string $id, bool $expected): void
     {
         $app = $this->app();
 
@@ -111,7 +111,7 @@ final class GuardTest extends LockedPagesTestCase
     }
 
     #[Test]
-    public function is_locked_keeps_the_session_lifetime(): void
+    public function isLocked_keeps_the_session_lifetime(): void
     {
         $app = $this->app();
         $session = $app->session();
@@ -173,7 +173,7 @@ final class GuardTest extends LockedPagesTestCase
 
     #[Test]
     #[DataProvider('routeCases')]
-    public function resolve_from_route_recovers_the_owning_page(string $path, string $resultType, string|null $expected): void
+    public function resolveFromRoute_recovers_the_owning_page(string $path, string $resultType, string|null $expected): void
     {
         $this->app();
         $result = match ($resultType) {
@@ -187,7 +187,7 @@ final class GuardTest extends LockedPagesTestCase
     }
 
     #[Test]
-    public function resolve_from_route_maps_the_empty_path_to_the_home_page(): void
+    public function resolveFromRoute_maps_the_empty_path_to_the_home_page(): void
     {
         $this->app(['site' => ['children' => [['slug' => 'home', 'content' => ['title' => 'Home']]]]]);
 
@@ -195,7 +195,7 @@ final class GuardTest extends LockedPagesTestCase
     }
 
     #[Test]
-    public function resolve_from_route_maps_a_language_path_to_the_home_page(): void
+    public function resolveFromRoute_maps_a_language_path_to_the_home_page(): void
     {
         $app = $this->app([
             'languages' => [
