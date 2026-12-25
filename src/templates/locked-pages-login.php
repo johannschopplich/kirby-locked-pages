@@ -79,7 +79,7 @@ use Kirby\Toolkit\Str;
     <?php endif ?>
 
     <label for="password"><?= Str::esc($passwordLabel) ?></label>
-    <input type="password" id="password" name="password" autofocus>
+    <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
 
     <input type="hidden" name="csrf" value="<?= $kirby->csrf() ?>">
 
